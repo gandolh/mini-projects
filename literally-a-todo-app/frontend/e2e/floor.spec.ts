@@ -1,9 +1,6 @@
 import { devices, expect, test, type Page } from "@playwright/test";
 import { fixtureRows, mockRows } from "./fixtures.js";
 
-// The redesign's floor (brief 06): a visible focus ring on every stop, no motion under reduced motion, no sideways
-// scroll at phone widths, and the token pairs' contrast in both themes.
-
 async function open(page: Page, rows = fixtureRows(4)) {
   await mockRows(page, rows);
   await page.goto("/");
@@ -11,7 +8,6 @@ async function open(page: Page, rows = fixtureRows(4)) {
   await page.evaluate(() => document.fonts.ready);
 }
 
-/** Tabs from the top of the page until focus leaves it, returning each stop's name and its outline. */
 async function tabStops(page: Page) {
   const stops: { name: string; style: string; width: string }[] = [];
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
@@ -65,7 +61,6 @@ test("every Tab stop on an Android phone shows a 2 px focus ring, the menu butto
     expect(stop.width, stop.name).toBe("2px");
   }
 
-  // Into the menu from the keyboard: Enter opens it, and the arrow keys reach Move down and Delete.
   await page.getByRole("button", { name: "More actions for Reply to the landlord" }).focus();
   await page.keyboard.press("Enter");
   const menu = page.getByRole("menu");
@@ -127,8 +122,6 @@ for (const width of [390, 360]) {
   });
 }
 
-// How many of the 24 fixture rows fit whole on the first screen. The board counted 18, 13 and 11; the build matches
-// the first two and fits 12 at 360 (its title column is the twin's 222 px, so the board's 11 is not reproduced).
 for (const [width, height, rows] of [
   [1280, 800, 18],
   [390, 844, 13],
@@ -146,8 +139,6 @@ for (const [width, height, rows] of [
   });
 }
 
-// Contrast, over the tokens as the page resolves them: each pair's colours are read from a probe element, so the
-// numbers are the built stylesheet's, not the source's.
 const TEXT = 4.5;
 const PART = 3;
 const PAIRS: [fg: string, bg: string, min: number, use: string][] = [

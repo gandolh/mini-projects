@@ -13,18 +13,11 @@ export interface RadioGroupProps<Value extends string> {
   options: readonly RadioOption<Value>[];
   value: Value;
   onValueChange: (value: Value) => void;
-  /** `list` stacks radios with dots; `segmented` draws a label and one row of buttons, for a filter or a setting. */
   look?: "list" | "segmented";
-  /** How a segmented group marks its choice: `fill` is a solid ink block (the filter), `frame` a 2 px ink frame. */
   chosen?: "fill" | "frame";
-  /** Under 640 px, the buttons share the row's width (the filter in the sheet's head band). */
   stretch?: boolean;
 }
 
-/**
- * One choice from a few. Tab enters the group, and arrow keys move and choose (base-ui rule 16): for a
- * filter, and for a setting kept on the device.
- */
 export function RadioGroup<Value extends string>({
   label,
   options,

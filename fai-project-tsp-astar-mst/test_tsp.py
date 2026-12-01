@@ -21,7 +21,6 @@ def brute_force(graph, start=1):
 
 
 def random_graph(rng, n):
-    # A complete graph with random weights; the file format needs a text round trip.
     lines = [f"{n} {n * (n - 1) // 2}"]
     for i in range(1, n + 1):
         for j in range(i + 1, n + 1):
@@ -46,8 +45,6 @@ class TSPSolverTest(unittest.TestCase):
         self.assertEqual(tour_cost(graph, path), cost, "reported cost is the tour's weight")
 
     def test_graph_txt_optimum_is_334(self):
-        # The solver once printed 338 here: it returned the first complete path it popped, before the
-        # edge back to the start was part of its cost.
         graph, path, cost = self.solve_file("graph.txt")
         self.check_tour(graph, path, cost)
         self.assertEqual(cost, 334)

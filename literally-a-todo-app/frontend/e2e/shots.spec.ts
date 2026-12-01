@@ -1,8 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { fixtureRows, mockRows } from "./fixtures.js";
 
-// Screenshots for the redesign board, kept out of git: `SHOTS_DIR=<dir> npx playwright test shots`.
-// The shots are named <screen>-<theme>-<width>.png. Without SHOTS_DIR the spec skips.
 const DIR = process.env["SHOTS_DIR"];
 const SIZES = [
   { width: 1280, height: 800 },
@@ -42,7 +40,6 @@ for (const theme of ["light", "dark"] as const) {
       });
 
       test("empty-filter", async ({ page }) => {
-        // The comp's empty filter has no done task, so every row here is open.
         await open(
           page,
           theme,

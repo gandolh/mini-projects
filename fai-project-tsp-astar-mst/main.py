@@ -9,8 +9,6 @@ def main():
     solver = TSPSolver(graph, start=start_vertex)
     path, total_cycle_cost = solver.solve()
 
-    # Output format: i1 i2 ... in i1 w
-    # The cycle is (i1 i2 ... in i1) of total weight w.
     output_numbers = path + [path[0]] + [total_cycle_cost]
     print(" ".join(str(x) for x in output_numbers))
 

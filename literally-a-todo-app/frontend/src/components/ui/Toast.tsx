@@ -1,22 +1,12 @@
 import { Toast } from "@base-ui/react/toast";
 import { Icon } from "../Icon";
 
-/** The app's one manager, so code outside React (a mutation's `onError`) can raise a toast. */
 const manager = Toast.createToastManager();
 
-/**
- * The call the app makes: `toast.error("Failed to update todo")`. One toast at a time. An error stays until it is
- * dismissed (timeout 0, the base-ui skill's toast), so it can't pass by someone who looked away.
- */
 export const toast = {
   error: (message: string): string => manager.add({ title: message, type: "error", timeout: 0, priority: "high" }),
 };
 
-/**
- * Renders the toasts, once, near the root: `<Toaster />`. Top centre, just below the sticky header, on a wide screen;
- * a bar along the bottom with a 16 px inset on a phone, clear of the pinned head band and the add row. An error stays
- * until dismissed, so it must not cover the filter.
- */
 export function Toaster() {
   return (
     <Toast.Provider toastManager={manager} limit={1}>

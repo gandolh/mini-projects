@@ -5,15 +5,12 @@ import { cn } from "../../lib/cn";
 type WithClass<P> = Omit<P, "className"> & { className?: string };
 
 export interface MenuProps {
-  /** The element that opens it, such as <Button variant="icon" aria-label="More actions for a task">. */
   trigger: ReactElement;
   children: ReactNode;
   align?: ComponentProps<typeof BaseMenu.Positioner>["align"];
-  /** false leaves the page scrollable and clickable while the menu is open. Base UI's default is true. */
   modal?: boolean;
 }
 
-/** A menu of actions. The trigger is passed through `render`, so a Button never nests in a button. */
 export function Menu({ trigger, children, align = "end", modal }: MenuProps) {
   return (
     <BaseMenu.Root modal={modal}>
@@ -29,7 +26,6 @@ export function Menu({ trigger, children, align = "end", modal }: MenuProps) {
   );
 }
 
-/** One action: 48 px tall, an icon at the start and the label after it. A danger item is red text, never colour alone. */
 export function MenuItem({
   danger,
   className,

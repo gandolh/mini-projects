@@ -7,8 +7,6 @@ interface Row {
   position: number;
 }
 
-// The API is mocked: `todos` is the server's list, and the reorder reply waits for `release()`, so a
-// test can look at the page while the server has not answered yet.
 async function mockApi(page: Page) {
   let todos: Row[] = ["First", "Second", "Third"].map((title, position) => ({
     id: position + 1,
@@ -36,12 +34,10 @@ async function mockApi(page: Page) {
   return { reorders, release };
 }
 
-// The tasks in the order on screen: each checkbox is named by its task.
 function titles(page: Page) {
   return page.getByRole("checkbox").evaluateAll((boxes) => boxes.map((box) => box.getAttribute("aria-label")));
 }
 
-// A row has no role of its own: it is the parent of the task's checkbox.
 function row(page: Page, title: string) {
   return page.getByRole("checkbox", { name: title, exact: true }).locator("..");
 }
@@ -53,7 +49,6 @@ test("Move down puts the row after its neighbour at once and sends the new order
 
   await row(page, "First").getByRole("button", { name: "Move down" }).click();
 
-  // The list changes before the server has answered.
   await expect.poll(() => titles(page)).toEqual(["Second", "First", "Third"]);
   await expect.poll(() => api.reorders).toEqual([[2, 1, 3]]);
   api.release();

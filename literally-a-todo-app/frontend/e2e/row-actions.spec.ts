@@ -5,8 +5,6 @@ async function mockApi(page: Page) {
   await page.route("**/api/todos", (route) => route.fulfill({ json: todos }));
 }
 
-// A row has no role of its own: it is the parent of the task's checkbox, and its actions' wrapper is the parent of
-// its Delete button.
 function actionsOf(page: Page, title: string) {
   return page
     .getByRole("checkbox", { name: title, exact: true })
@@ -47,7 +45,6 @@ test("on an Android phone, which has no hover, every row shows its grip and a me
       "opacity",
       "1",
     );
-    // The grip stays inline; Move up, Move down and Delete sit behind the row's menu button.
     await expect(page.getByRole("button", { name: "Drag to reorder" })).toHaveCount(2);
     await expect(page.getByRole("button", { name: `More actions for ${title}` })).toBeVisible();
   }

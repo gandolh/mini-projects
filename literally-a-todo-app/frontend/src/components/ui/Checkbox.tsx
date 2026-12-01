@@ -4,14 +4,9 @@ import { Icon } from "../Icon";
 interface Props {
   checked: boolean;
   onChange: () => void;
-  /** The checkbox's accessible name: what ticking it does, such as the task's title. */
   label: string;
 }
 
-/**
- * An 18 px box. Its margin and a pseudo-element make the row's hit target: 40 px square, 36 for a mouse at 1024 px
- * and up, 44 by 48 on touch. The root is the box itself, so the focus ring sits on the box.
- */
 export function Checkbox({ checked, onChange, label }: Props) {
   return (
     <BaseCheckbox.Root

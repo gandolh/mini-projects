@@ -14,7 +14,6 @@ export function TodoList({ filter }: Props) {
   const { data: todos = [], isLoading } = useTodos();
   const reorder = useReorderTodos();
 
-  // The list on screen is the query's: useReorderTodos updates it before the server answers.
   const filtered = todos.filter((t) => {
     if (filter === "active") return t.completed === 0;
     if (filter === "completed") return t.completed === 1;
@@ -75,7 +74,6 @@ export function TodoList({ filter }: Props) {
   );
 }
 
-/** The one line in place of the list: loading, or no tasks. */
 function Message({ children }: { children: string }) {
   return <div className="flex min-h-12 items-center px-4 text-body text-muted touch:text-body-phone">{children}</div>;
 }
@@ -115,7 +113,6 @@ function DraggableTodoItem({ todo, index, count, isFirst, isLast, onMoveUp, onMo
   const dragHandleProps = bind();
 
   return (
-    // The greenbar: odd rows take the sheet's surface, even rows the band, by their place in the list on screen.
     <div
       ref={wrapper}
       className={cn(

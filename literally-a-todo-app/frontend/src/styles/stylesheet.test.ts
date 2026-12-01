@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
 import css from "./index.css?inline";
 
-// The app's one stylesheet as the Vite plugin builds it (vitest runs the same plugins). Tailwind scans the sources
-// for class names, this file included, so the fixture below is generated, or proved not to be.
 const FIXTURE = {
   cleared: ["bg-red-500", "text-sm", "rounded-lg", "shadow-md"],
   tokens: [
@@ -17,7 +15,6 @@ const FIXTURE = {
   ],
 };
 
-/** Every rule whose selector list names `html` or `:root`, with its declarations. */
 function rootRules(): string[] {
   return [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
     .filter(([, selectors]) => (selectors ?? "").split(",").some((s) => ["html", ":root"].includes(s.trim())))

@@ -19,7 +19,6 @@ test("on a phone the filter sits in the head band, below the title, and the them
   await page.setViewportSize({ width: 390, height: 844 });
   const { title, filter, theme } = await boxes(page);
   expect(filter.y).toBeGreaterThanOrEqual(title.y + title.height);
-  // Last in the page, under the 24 rows: far below the first screen.
   expect(theme.y).toBeGreaterThan(844);
 });
 

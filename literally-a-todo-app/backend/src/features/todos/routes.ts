@@ -4,7 +4,6 @@ import { createTodoBody, errorSchema, idParams, okSchema, reorderBody, todoSchem
 import { createTodoStore, type TodoStore } from "./store.js";
 import type { Db } from "../../db/open.js";
 
-/** What this feature takes from the app: the database handle. */
 export interface TodoContext {
   db: Db;
 }
@@ -12,12 +11,10 @@ export interface TodoContext {
 export const todoRoutes: FastifyPluginAsyncZod<TodoContext> = async (app, { db }) => {
   const todos: TodoStore = createTodoStore(db);
 
-  // GET /api/todos
   app.get("/api/todos", { schema: { response: { 200: z.array(todoSchema) } } }, async () => {
     return todos.list();
   });
 
-  // POST /api/todos
   app.post(
     "/api/todos",
     { schema: { body: createTodoBody, response: { 201: todoSchema, 400: errorSchema } } },
@@ -26,7 +23,6 @@ export const todoRoutes: FastifyPluginAsyncZod<TodoContext> = async (app, { db }
     },
   );
 
-  // PATCH /api/todos/reorder — must be before /:id
   app.patch(
     "/api/todos/reorder",
     { schema: { body: reorderBody, response: { 200: okSchema, 400: errorSchema } } },
@@ -36,7 +32,6 @@ export const todoRoutes: FastifyPluginAsyncZod<TodoContext> = async (app, { db }
     },
   );
 
-  // PATCH /api/todos/:id
   app.patch(
     "/api/todos/:id",
     {
@@ -62,7 +57,6 @@ export const todoRoutes: FastifyPluginAsyncZod<TodoContext> = async (app, { db }
     },
   );
 
-  // DELETE /api/todos/:id
   app.delete(
     "/api/todos/:id",
     { schema: { params: idParams, response: { 204: z.null(), 404: errorSchema } } },

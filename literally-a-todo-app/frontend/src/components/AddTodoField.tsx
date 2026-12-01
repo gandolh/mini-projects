@@ -3,8 +3,6 @@ import { useCreateTodo } from "../hooks/useTodos";
 import { Button } from "./ui/Button";
 import { Icon } from "./Icon";
 
-// The add row is the second pinned band: under the 48 px header and the 40 px head band on a wide screen, and at the
-// top of the screen under the 60 px head band on a phone, where the title header scrolls away.
 const PINNED =
   "sticky top-22 z-20 flex h-10 w-full items-center border-b border-line bg-surface-lowest max-sm:top-15 max-sm:h-[49px]";
 

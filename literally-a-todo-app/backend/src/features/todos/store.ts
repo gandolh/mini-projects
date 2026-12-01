@@ -1,18 +1,12 @@
 import type { Db } from "../../db/open.js";
 import type { Todo } from "./schemas.js";
 
-/** The todos table. Every query on it lives here; a route never writes SQL. */
 export interface TodoStore {
-  /** Every task, by position. */
   list(): Todo[];
   get(id: number): Todo | undefined;
-  /** Adds a task at the end (position `MAX(position) + 1`, 1-based). */
   create(title: string): Todo;
-  /** Writes the title and the completed flag, and returns the stored row. */
   update(id: number, title: string, completed: number): Todo | undefined;
-  /** Replaces the whole order: the id at index `i` gets position `i + 1`, in one transaction. */
   reorder(ids: number[]): void;
-  /** Whether there was such a task to remove. */
   remove(id: number): boolean;
 }
 

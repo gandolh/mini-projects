@@ -66,7 +66,6 @@ export function TodoItem({ todo, dragHandleProps, isFirst, isLast, onMoveUp, onM
     deleteTodo.mutate(todo.id, { onError: () => toast.error("Failed to delete todo") });
   }
 
-  // The three control sizes of a row: 40 px by default, 36 for a mouse at 1024 px and up, 48 on touch.
   const rowHeight = "min-h-10 dense:min-h-9 touch:min-h-12";
   const DragIcon = <Icon name="drag_indicator" />;
 
@@ -78,7 +77,6 @@ export function TodoItem({ todo, dragHandleProps, isFirst, isLast, onMoveUp, onM
         editing && "items-center before:opacity-100",
       )}
     >
-      {/* On touch the grip sits first in the row, 44 px wide (40 under 375 px); on a mouse it is among the actions. */}
       {dragHandleProps && (
         <Button
           variant="icon"
@@ -98,7 +96,6 @@ export function TodoItem({ todo, dragHandleProps, isFirst, isLast, onMoveUp, onM
           rowHeight,
         )}
       >
-        {/* While editing, the title stays in place and unseen, so the row keeps its height and the field floats over it. */}
         <span
           className={cn(
             "-mb-0.5 border-b border-dotted border-transparent pb-px group-focus-within/title:border-outline group-hover/title:border-outline",
@@ -126,8 +123,6 @@ export function TodoItem({ todo, dragHandleProps, isFirst, isLast, onMoveUp, onM
         )}
       </div>
 
-      {/* Shown while the pointer is over the row, while a button in it has focus, and always on a touch screen,
-          which has no hover. */}
       <div
         className={cn(
           "flex shrink-0 items-start opacity-0 group-focus-within/row:opacity-100 group-hover/row:opacity-100",

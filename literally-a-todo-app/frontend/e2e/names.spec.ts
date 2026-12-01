@@ -15,7 +15,6 @@ test("every icon-only control and each task's checkbox is found by its name", as
     await expect(page.getByRole("button", { name })).toHaveCount(2);
   }
 
-  // A task's edit and the add field each show a Save button.
   await page.getByRole("button", { name: "Edit First", exact: true }).click();
   await expect(page.getByRole("button", { name: "Save" })).toHaveCount(1);
   await page.keyboard.press("Escape");

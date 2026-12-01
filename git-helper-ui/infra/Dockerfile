@@ -1,4 +1,3 @@
-# Multi-stage build for the npm-workspaces monorepo (client + server).
 FROM node:24-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./

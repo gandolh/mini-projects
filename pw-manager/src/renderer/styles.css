@@ -131,7 +131,6 @@ button.danger:hover { background: #ff6b6b; }
 
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
 
-/* Main app */
 header {
   display: flex;
   justify-content: space-between;
@@ -186,7 +185,6 @@ td.actions button {
   margin-left: 4px;
 }
 
-/* Modal */
 .modal-bg {
   position: fixed;
   inset: 0;

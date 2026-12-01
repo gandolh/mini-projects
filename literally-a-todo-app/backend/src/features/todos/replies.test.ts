@@ -5,7 +5,6 @@ import { openDb, type Db } from "../../db/open.js";
 import { errors } from "../../plugins/errors.js";
 import { todoRoutes } from "./index.js";
 
-/** The todo routes over a database the test holds, so it can break the rows under them. */
 async function appOver(db: Db): Promise<FastifyInstance> {
   const app = Fastify();
   app.setValidatorCompiler(validatorCompiler);

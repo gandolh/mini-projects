@@ -12,14 +12,11 @@ test("a failed update shows its toast, which stays until it is dismissed", async
 
   const region = page.getByRole("region", { name: "Notifications" });
   await expect(region.getByText("Failed to update todo")).toBeVisible();
-  // The tick is rolled back.
   await expect(page.getByRole("checkbox", { name: "Buy milk" })).not.toBeChecked();
 
-  // An error has no timeout: well past the old 5 s it is still there.
   await page.clock.runFor(10_000);
   await expect(region.getByText("Failed to update todo")).toBeVisible();
 
-  // F6 moves focus into the toast region, which shows the button to the accessibility tree.
   await page.keyboard.press("F6");
   await region.getByRole("button", { name: "Dismiss" }).click();
   await expect(region.getByText("Failed to update todo")).toHaveCount(0);

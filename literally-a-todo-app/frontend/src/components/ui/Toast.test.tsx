@@ -31,7 +31,6 @@ describe("Toast", () => {
     const region = screen.getByRole("region", { name: "Notifications" });
     expect(within(region).getByText("Failed to delete todo")).toBeTruthy();
 
-    // The toast and its button stay hidden from the accessibility tree until the region holds focus, which F6 gives it.
     const user = userEvent.setup();
     await user.keyboard("{F6}");
     await user.click(within(region).getByRole("button", { name: "Dismiss" }));

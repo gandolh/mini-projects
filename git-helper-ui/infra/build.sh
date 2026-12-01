@@ -1,10 +1,4 @@
 #!/usr/bin/env bash
-# Build (and optionally run) the git-helper-ui Docker image.
-#
-# Usage:
-#   ./infra/build.sh           # build the image
-#   ./infra/build.sh --up      # build + start the container
-#   ./infra/build.sh --no-cache
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

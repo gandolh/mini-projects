@@ -7,7 +7,6 @@ export interface Row {
   position: number;
 }
 
-// The board's fixture: six tasks that repeat to 24, the third and fifth done. Frozen, so a shot never changes.
 const BASE = [
   { title: "Plan the week's meals", completed: 0 },
   { title: "Water the plants", completed: 1 },
@@ -24,7 +23,6 @@ export function fixtureRows(count = 24): Row[] {
   });
 }
 
-/** The API, mocked with `rows`: GET answers them, every write answers ok. No backend runs. */
 export async function mockRows(page: Page, rows: Row[]): Promise<void> {
   await page.route("**/api/todos", (route) => route.fulfill({ json: rows }));
   await page.route("**/api/todos/**", (route) => route.fulfill({ json: { ok: true } }));

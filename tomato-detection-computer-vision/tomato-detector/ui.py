@@ -38,8 +38,6 @@ class MainApp(tk.Tk):
         self.right_frame.grid(row=0, column=1, sticky="nsew")
 
     def _create_figure(self):
-        # Larger figure with six subplots: processing pipeline
-        # Increase figsize so individual images appear bigger in the UI
         self.fig = Figure(figsize=(12, 8), dpi=100)
 
         self.ax_original = self.fig.add_subplot(2, 3, 1)
@@ -72,7 +70,6 @@ class MainApp(tk.Tk):
 
         tk.Label(self.right_frame, text="Red Hue Range (start / end)").grid(row=row, column=0, columnspan=2, sticky="w")
         row += 1
-        # start and end hue for red detection (TomatoDetector.hue_red_start / hue_red_end)
         self.h1_min = tk.Scale(self.right_frame, from_=0, to=180, orient=tk.HORIZONTAL)
         self.h1_min.set(150)
         self.h1_min.grid(row=row, column=0, sticky="ew")
@@ -112,11 +109,9 @@ class MainApp(tk.Tk):
         self.mask_clean = None
         self.result_bgr = None
 
-        # automatically run detection after loading the image
         self.detect_tomatoes()
 
     def update_detector_params(self):
-        # update TomatoDetector hue range for red based on sliders
         self.detector.hue_red_start = self.h1_min.get()
         self.detector.hue_red_end = self.h1_max.get()
         self.detector.min_area = self.min_area_scale.get()

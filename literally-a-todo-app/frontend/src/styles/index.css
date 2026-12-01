@@ -1,20 +1,11 @@
-/* The app's one stylesheet (base-ui rule 5). The layer order comes first: the first @layer statement fixes the
-   order for the whole page, so third-party CSS in vendor sits above Tailwind's reset and below every utility. (The
-   old stylesheet sat in a legacy layer after vendor while brief 04 moved it to utilities.) */
 @layer theme, base, vendor, components, utilities;
 
-/* The icon font, self-hosted from @fontsource at an exact pin (brief 07): the 400 weight only, the one the app uses.
-   Its CSS has no rules besides the @font-face, so the layer holds nothing that a utility must beat. A local file is
-   inlined by Tailwind and keeps its place in the layer order, in the build as in dev (a remote @import was hoisted
-   above the @layer statement by `vite build`). */
 @import "@fontsource/material-symbols-outlined/400.css" layer(vendor);
-/* Azeret Mono, self-hosted from @fontsource at an exact pin (400, 500, 700). */
 @import "@fontsource/azeret-mono/400.css" layer(vendor);
 @import "@fontsource/azeret-mono/500.css" layer(vendor);
 @import "@fontsource/azeret-mono/700.css" layer(vendor);
 @import "tailwindcss";
 
-/* dark: follows the theme switch (base-ui rule 14), never the system alone. */
 @custom-variant dark {
   &:where([data-theme="dark"], [data-theme="dark"] *) {
     @slot;
@@ -26,9 +17,6 @@
   }
 }
 
-/* The two input classes the layout hangs on. `touch`: a touch screen at any width, and any screen under 640 px, where
-   rows are 48 px and the row actions sit behind a menu. `dense`: a mouse at 1024 px and wider, where rows are 36 px.
-   Between them a row is 40 px. `touch` and `dense` never match together. */
 @custom-variant touch {
   @media (hover: none) {
     @slot;
@@ -38,19 +26,14 @@
   }
 }
 @custom-variant dense (@media (hover: hover) and (width >= 64rem));
-/* Under 375 px the gutters shrink to 4 px and the grip to 40 px. Declared last, so it wins over `touch`. */
 @custom-variant narrow (@media (width < 375px));
 
 @theme {
-  /* Tailwind's own scales are cleared, so a stray bg-red-500 or text-sm produces nothing. */
   --color-*: initial;
   --text-*: initial;
   --radius-*: initial;
   --shadow-*: initial;
 
-  /* The colours, by the names docs/wiki/design-rules.md uses (Q17, Q61: this app keeps its names). light-dark()
-     holds both themes, and color-scheme on <html> picks one, so no component needs dark:. Direction "Greenbar sheet"
-     (brief 06): pale green tints the surfaces, ink is the only action colour. */
   --color-primary: light-dark(#131a15, #e8ede9);
   --color-on-primary: light-dark(#fcfefb, #131712);
   --color-on-surface: light-dark(#131a15, #e8ede9);
@@ -63,8 +46,6 @@
   --color-outline: light-dark(#6f7a72, #75807a);
   --color-danger: light-dark(#a32a20, #f08a7e);
 
-  /* The type sizes, in rem that equal the board's pixels at the browser's 16 px. The four text sizes carry their
-     line height and weight; the glyph sizes (icon, tick) carry none. */
   --text-title: 1.125rem;
   --text-title--line-height: 1.5rem;
   --text-title--font-weight: 700;
@@ -83,22 +64,17 @@
   --font-icon: "Material Symbols Outlined";
   --default-font-family: var(--font-mono);
 
-  /* The layers: the sticky header, an open menu above it, and the toast above both. */
   --z-index-sticky: 50;
   --z-index-popup: 60;
   --z-index-toast: 100;
 }
 
 @layer base {
-  /* One focus ring for every control: 2 px ink, 2 px off the edge. A control that sits flush against another sets its
-     own offset. */
   :focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
 
-  /* Light on a first visit; the theme switch sets data-theme on <html> (base-ui rule 14), and System lets the
-     operating system pick, live. */
   :root {
     color-scheme: light;
   }
@@ -109,8 +85,6 @@
     color-scheme: light dark;
   }
 
-  /* The app's 14 px and its 22 px line live on body, so html keeps the reader's own size and rem utilities measure
-     from it (Q44). Row heights are set per row, not by the line height. */
   body {
     background-color: var(--color-surface);
     color: var(--color-on-surface);
