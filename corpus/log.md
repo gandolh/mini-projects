@@ -124,4 +124,8 @@ The estate redesign board is a private canvas, so `design/estate-redesign/` now 
 
 ## [2026-12-01] todo | Task 09: Find the AI tells in the mini-projects' UI text
 
-Filed from the owner's ask of 2026-12-01 to unslop the UIs, one research brief per project with an interface. It reads the UI text against the unslop skill's patterns, presents the findings in `wiki/ui-text.md`, and puts the proposed changes in a todo for the owner's go. No code changes. See [briefs/todo/09-find-the-ai-tells-in-the-ui-text.md](briefs/todo/09-find-the-ai-tells-in-the-ui-text.md).
+Filed from the owner's ask of 2026-12-01 to unslop the UIs, one research brief per project with an interface. It reads the UI text against the unslop skill's patterns, presents the findings in `wiki/ui-text.md`, and puts the proposed changes in a todo for the owner's go. No code changes. See [briefs/superseded/09-find-the-ai-tells-in-the-ui-text.md](briefs/superseded/09-find-the-ai-tells-in-the-ui-text.md).
+
+## [2026-12-01] brief | Task 09 superseded
+
+The owner dropped it from the unslop run the same day, before any work. See [briefs/superseded/09-find-the-ai-tells-in-the-ui-text.md](briefs/superseded/09-find-the-ai-tells-in-the-ui-text.md).
