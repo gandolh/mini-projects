@@ -129,3 +129,7 @@ Filed from the owner's ask of 2026-12-01 to unslop the UIs, one research brief p
 ## [2026-12-01] brief | Task 09 superseded
 
 The owner dropped it from the unslop run the same day, before any work. See [briefs/superseded/09-find-the-ai-tells-in-the-ui-text.md](briefs/superseded/09-find-the-ai-tells-in-the-ui-text.md).
+
+## [2026-12-11] done | Task 10: dependency install scripts run only when approved
+
+4c6edfc. house-style 1.7.0: `npm ci` fails on an install script `package.json` has not reviewed. `git-helper-ui`: denied `esbuild`. `literally-a-todo-app/backend`: approved `better-sqlite3@11.10.0`; denied `esbuild`. `literally-a-todo-app/frontend`: no dependency has an install script, so no `allowScripts` list. `literally-a-todo-app`: no dependency has an install script, so no `allowScripts` list. `pw-manager`: approved `better-sqlite3@12.10.0`, `electron@41.7.0`. Moving the todo app from house-style 1.3.0 also brought in rule 14 (a bare `theme` storage key is an error), so its choice is now kept under `literally-a-todo-app.theme`; an older bare `theme` value is carried over once, in the store and the boot script. git-helper-ui's image stops later, in its build stage, on two folders npm does not make; that is older than this change and is filed as the todo git-helper-image-does-not-build. See [the brief](briefs/done/10-house-style-1-7-0-install-scripts-run-only-when-approved.md).

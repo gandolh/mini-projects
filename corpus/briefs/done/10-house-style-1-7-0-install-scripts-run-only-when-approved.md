@@ -47,3 +47,18 @@ Each project folder is its own npm project: the `.npmrc` line and the `allowScri
 - [ ] `npm run build` in `git-helper-ui`; `npm run check` in `literally-a-todo-app/backend`; `npm run check` in `literally-a-todo-app/frontend`; `npm run check` in `literally-a-todo-app`; `npm run typecheck` and `npm run build` in `pw-manager`: each passes.
 - [ ] `literally-a-todo-app/vendor/house-style/` at 1.7.0.
 - [ ] The outcome names each image's npm version; the controller's image build passes.
+
+## Outcome (2026-12-11)
+
+Built in 4c6edfc. `vendor/house-style/` is at 1.7.0. Each folder with a lockfile has
+`strict-allow-scripts=true`:
+
+- `git-helper-ui`: denied `esbuild`
+- `literally-a-todo-app/backend`: approved `better-sqlite3@11.10.0`; denied `esbuild`
+- `literally-a-todo-app/frontend`: no dependency has an install script, so no `allowScripts` list
+- `literally-a-todo-app`: no dependency has an install script, so no `allowScripts` list
+- `pw-manager`: approved `better-sqlite3@12.10.0`, `electron@41.7.0`
+
+The image's npm stages (`deps`) build with the change; its npm is 11.21.3, so the setting holds there. No lockfile moved. Moving the todo app from house-style 1.3.0 also brought in rule 14 (a bare `theme` storage key is an error), so its choice is now kept under `literally-a-todo-app.theme`; an older bare `theme` value is carried over once, in the store and the boot script. git-helper-ui's image stops later, in its build stage, on two folders npm does not make; that is older than this change and is filed as the todo git-helper-image-does-not-build.
+
+**Checks run:** `npm ci` in all five folders, `npm run build` in `git-helper-ui`, `npm run check` in `literally-a-todo-app`, `npm run typecheck` and `npm run build` in `pw-manager` (exit 0); Electron starts. **Owner steps:** none; the next image build or install picks it up.

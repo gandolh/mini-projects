@@ -49,7 +49,7 @@ first migration (Q20 makes it the dry run), by the base-ui skill's `migrating-fr
 - **Each component moved whole, in one commit,** because an inline `style` beats every utility: 34 inline styles
   and 36 raw hex values went to zero, and before / after screenshots showed 0 px of change.
 - **Dark mode is a switch** (Q18, owner): Light / Dark / System (in the footer then; in the header since 2026-11-13), light on a first visit, kept in
-  `localStorage`, set on `<html>` before the first paint. It follows the skill's `theme.md` (System is
+  `localStorage` (under `literally-a-todo-app.theme` since 2026-12-11; an older bare `theme` is carried over once), set on `<html>` before the first paint. It follows the skill's `theme.md` (System is
   `data-theme="system"` and `color-scheme: light dark`), not the brief's JavaScript resolution of System: the skill
   wins on a convention.
 - **Visual parity, close enough** (Q19, owner). Deliberate differences: the row actions also show while focus is
