@@ -31,5 +31,9 @@
     "tsx": "^4.19.3",
     "typescript": "6.0.3",
     "vitest": "5.1.0"
+  },
+  "allowScripts": {
+    "better-sqlite3@11.10.0": true,
+    "esbuild": false
   }
 }

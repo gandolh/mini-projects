@@ -34,7 +34,7 @@ describe("theme", () => {
     render(<ThemeSwitch />);
     await user.click(screen.getByRole("radio", { name: "Dark" }));
     expect(document.documentElement.dataset.theme).toBe("dark");
-    expect(localStorage.getItem("theme")).toBe("dark");
+    expect(localStorage.getItem("literally-a-todo-app.theme")).toBe("dark");
     expect(checked("Dark")).toBe(true);
   });
 
@@ -44,14 +44,26 @@ describe("theme", () => {
     render(<ThemeSwitch />);
     await user.click(screen.getByRole("radio", { name: "System" }));
     expect(document.documentElement.dataset.theme).toBe("system");
-    expect(localStorage.getItem("theme")).toBe("system");
+    expect(localStorage.getItem("literally-a-todo-app.theme")).toBe("system");
   });
 
   it("reads a stored choice when the page loads", async () => {
-    localStorage.setItem("theme", "dark");
+    localStorage.setItem("literally-a-todo-app.theme", "dark");
     const { ThemeSwitch } = await load();
     render(<ThemeSwitch />);
     expect(checked("Dark")).toBe(true);
+  });
+
+  it("carries a bare theme over once, never touching the bare key", async () => {
+    localStorage.setItem("theme", "dark");
+    const { ThemeSwitch } = await load();
+    const user = userEvent.setup();
+    render(<ThemeSwitch />);
+    expect(checked("Dark")).toBe(true);
+    expect(localStorage.getItem("literally-a-todo-app.theme")).toBe("dark");
+    await user.click(screen.getByRole("radio", { name: "Light" }));
+    expect(localStorage.getItem("literally-a-todo-app.theme")).toBe("light");
+    expect(localStorage.getItem("theme")).toBe("dark");
   });
 
   it("is light, and still switches, when storage throws", async () => {

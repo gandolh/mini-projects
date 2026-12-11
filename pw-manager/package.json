@@ -32,5 +32,9 @@
     "@types/node": "25.9.1",
     "electron": "41.7.0",
     "typescript": "6.0.3"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.10.0": true,
+    "electron@41.7.0": true
   }
 }

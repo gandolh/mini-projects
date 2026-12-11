@@ -106,7 +106,7 @@ for (const width of [390, 360]) {
   }) => {
     await page.setViewportSize({ width, height: 844 });
     for (const theme of ["light", "dark"]) {
-      await page.addInitScript((value) => localStorage.setItem("theme", value), theme);
+      await page.addInitScript((value) => localStorage.setItem("literally-a-todo-app.theme", value), theme);
       await open(page, fixtureRows(24));
       await page.route("**/api/todos/2", (route) => route.fulfill({ status: 500, json: { error: "down" } }));
       await page.getByRole("button", { name: "Edit Reply to the landlord" }).first().click();
@@ -167,7 +167,7 @@ test("every text and icon pair clears its contrast minimum in both themes", asyn
   await mockRows(page, fixtureRows(2));
   const lines: string[] = [];
   for (const theme of ["light", "dark"] as const) {
-    await page.addInitScript((value) => localStorage.setItem("theme", value), theme);
+    await page.addInitScript((value) => localStorage.setItem("literally-a-todo-app.theme", value), theme);
     await page.goto("/");
     const ratios = await page.evaluate((pairs) => {
       const probe = document.createElement("div");

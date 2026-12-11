@@ -2,16 +2,26 @@ import { useSyncExternalStore } from "react";
 
 export type Theme = "light" | "dark" | "system";
 
-const KEY = "theme";
+const KEY = "literally-a-todo-app.theme";
+const LEGACY_KEY = "theme";
 
 function isTheme(value: unknown): value is Theme {
   return value === "light" || value === "dark" || value === "system";
 }
 
+function readLegacyTheme(): Theme | null {
+  const value = localStorage.getItem(LEGACY_KEY);
+  return isTheme(value) ? value : null;
+}
+
 function saved(): Theme {
   try {
     const value = localStorage.getItem(KEY);
-    return isTheme(value) ? value : "light";
+    if (isTheme(value)) return value;
+    const legacy = readLegacyTheme();
+    if (legacy === null) return "light";
+    localStorage.setItem(KEY, legacy);
+    return legacy;
   } catch {
     return "light";
   }

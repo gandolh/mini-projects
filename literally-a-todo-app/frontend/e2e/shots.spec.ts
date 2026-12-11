@@ -11,7 +11,7 @@ test.skip(!DIR, "SHOTS_DIR is not set");
 test.use({ contextOptions: { reducedMotion: "reduce" } });
 
 async function open(page: Page, theme: "light" | "dark", rows = fixtureRows(6)) {
-  await page.addInitScript((value) => localStorage.setItem("theme", value), theme);
+  await page.addInitScript((value) => localStorage.setItem("literally-a-todo-app.theme", value), theme);
   await mockRows(page, rows);
   await page.goto("/");
   await expect(page.getByRole("checkbox").first()).toBeVisible();
@@ -65,7 +65,7 @@ for (const theme of ["light", "dark"] as const) {
       });
 
       test("loading", async ({ page }) => {
-        await page.addInitScript((value) => localStorage.setItem("theme", value), theme);
+        await page.addInitScript((value) => localStorage.setItem("literally-a-todo-app.theme", value), theme);
         await page.route("**/api/todos", () => new Promise(() => undefined));
         await page.goto("/");
         await expect(page.getByText("Loading...")).toBeVisible();
