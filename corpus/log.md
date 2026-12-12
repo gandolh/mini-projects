@@ -141,3 +141,7 @@ Tried on 2026-12-12: without the two `COPY` lines the image builds and its page 
 ## [2026-12-12] todo | Task 12 filed: security updates: simple-git, Electron, Fastify and axios
 
 The owner asked for an audit of every dependency, not only npm's, with upgrades where there is a known fault, the end of support or a fix we need. These projects run only on your own machine, but they hold the oldest packages of all. [Task 12](briefs/todo/12-security-updates-simple-git-electron-fastify-and-axios.md) has the versions, the reasons and the checks. The new versions were only resolved in a copy of the lockfile; nothing was installed or changed here.
+
+## [2026-12-12] todo | Task 13 filed: Node 26.15.0 and npm 11.21.3
+
+The owner asked to move every repo to Node 26, and npm with it. [Task 13](briefs/todo/13-node-26-15-0-and-npm-11-21-3-in-the-image-and-locally.md) has the files and the versions; it comes after Task 12. npm 11.21.3 comes with Node 26, and npm 12 waits for Node 27. A trial run in a container passed. No code or version changed here.
