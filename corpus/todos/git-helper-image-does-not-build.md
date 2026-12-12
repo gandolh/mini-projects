@@ -1,11 +1,13 @@
 ---
 title: git-helper-ui's image doesn't build, because it copies two folders npm no longer makes
 created: 2026-12-11
-status: open
+status: promoted
 tags: [git-helper-ui, docker]
 ---
 
 # git-helper-ui's image doesn't build, because it copies two folders npm no longer makes
+
+**Promoted on 2026-12-12 to [brief 11](../briefs/todo/11-git-helper-uis-image-builds.md).**
 
 Found on 2026-12-11 while closing brief 10, whose change didn't cause it.
 
