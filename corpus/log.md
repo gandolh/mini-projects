@@ -137,3 +137,7 @@ The owner dropped it from the unslop run the same day, before any work. See [bri
 ## [2026-12-12] todo | Task 11 filed: git-helper-ui's image builds
 
 Tried on 2026-12-12: without the two `COPY` lines the image builds and its page answers. [11](briefs/todo/11-git-helper-uis-image-builds.md) makes the change.
+
+## [2026-12-12] todo | Task 12 filed: security updates: simple-git, Electron, Fastify and axios
+
+The owner asked for an audit of every dependency, not only npm's, with upgrades where there is a known fault, the end of support or a fix we need. These projects run only on your own machine, but they hold the oldest packages of all. [Task 12](briefs/todo/12-security-updates-simple-git-electron-fastify-and-axios.md) has the versions, the reasons and the checks. The new versions were only resolved in a copy of the lockfile; nothing was installed or changed here.
